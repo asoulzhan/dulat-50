@@ -69,6 +69,7 @@
 
     #confettiCanvas.active {
       display: block;
+      z-index: 2600;
     }
 
     /* ===================== ENVELOPE OVERLAY ===================== */
@@ -132,6 +133,7 @@
       border-radius: 14px;
       border: 1.5px solid rgba(229, 180, 75, 0.6);
       box-shadow: 0 24px 55px rgba(0, 0, 0, 0.42), inset 0 0 0 6px rgba(212, 155, 42, 0.12);
+      transform-style: preserve-3d;
     }
 
     /* Inner Card rising up */
@@ -156,7 +158,8 @@
     }
 
     .envelope-scene.opening .envelope-card {
-      transform: translateY(-95px);
+      z-index: 6;
+      transform: translateY(-128px);
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
     }
 
@@ -218,14 +221,23 @@
       border-top: 1px solid rgba(229, 180, 75, 0.5);
     }
 
-    .envelope-pocket::after {
-      content: "";
+    .pocket-left,
+    .pocket-right {
       position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(135deg, rgba(255, 253, 248, 0.04) 0%, transparent 50%),
-        linear-gradient(225deg, rgba(255, 253, 248, 0.04) 0%, transparent 50%);
-      clip-path: polygon(0 0, 50% 52%, 0 100%, 100% 100%, 50% 52%, 100% 0);
+      top: 0;
+      width: 54%;
+      height: 100%;
+      background: linear-gradient(180deg, #1E5645 0%, #143D31 100%);
+    }
+
+    .pocket-left {
+      left: 0;
+      clip-path: polygon(0 0, 0 100%, 100% 52%);
+    }
+
+    .pocket-right {
+      right: 0;
+      clip-path: polygon(100% 0, 100% 100%, 0 52%);
     }
 
     /* Top Flap */
@@ -253,7 +265,7 @@
     }
 
     .envelope-scene.opening .envelope-flap {
-      transform: rotateX(180deg);
+      transform: rotateX(-155deg);
       z-index: 1;
     }
 
@@ -1031,17 +1043,42 @@
 
     /* ===================== WISHES WALL ===================== */
     .wishes-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
       text-align: left;
     }
 
+    .wishes-marquee {
+      overflow: hidden;
+      padding: 18px 0 10px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+
+    .wishes-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      animation: wishFan 36s linear infinite;
+    }
+
+    .wishes-marquee:hover .wishes-track,
+    .wishes-marquee:active .wishes-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes wishFan {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
     .wish-item {
+      flex: 0 0 230px;
+      width: 230px;
       background: var(--bg-surface);
       border: 1px solid var(--border-gold);
       border-radius: 16px;
       padding: 14px 16px;
+      transform: rotate(var(--tilt, -3deg));
+      box-shadow: 0 10px 22px rgba(31, 26, 20, 0.08);
     }
 
     .wish-author {
@@ -1206,7 +1243,7 @@
           <div class="env-card-name">Дулат</div>
           <div class="env-card-date">9 Қаңтар 2027 • 17:00</div>
         </div>
-        <div class="envelope-pocket"></div>
+        <div class="envelope-pocket"><span class="pocket-left"></span><span class="pocket-right"></span></div>
         <div class="envelope-flap"></div>
         <div class="wax-seal">
           <span class="wax-seal-num">50</span>
@@ -1237,7 +1274,7 @@
         document.body.style.overflow = "";
         document.body.style.height = "";
         window.scrollTo(0, 0);
-      }, 900);
+      }, 1500);
     }
   </script>
 
@@ -1467,7 +1504,7 @@
         <h3 class="section-title">Ізгі тілектер</h3>
         <div class="ornament-divider">❖</div>
         <div class="wishes-toolbar">
-          <button type="button" id="listenAllBtn" class="wish-listen-all" style="display:none;">Барлық тілекті тыңдау</button>
+          <button type="button" id="listenAllBtn" class="wish-listen-all" style="display:none;">Все пожелания прочитать</button>
         </div>
         <div id="wishesNote" class="wishes-note" hidden></div>
         <div id="wishesList" class="wishes-list"></div>
@@ -1681,10 +1718,12 @@
         document.body.style.overflow = "";
         document.body.style.height = "";
         window.scrollTo(0, 0);
-      }, 900);
+      }, 1500);
 
       try { playMusic(); } catch (err) {}
-      try { launchConfetti(); } catch (err) {}
+      setTimeout(function () {
+        try { launchConfetti(); } catch (err) {}
+      }, 420);
     }
 
     function reopenEnvelope() {
@@ -1712,11 +1751,11 @@
       canvas.height = window.innerHeight;
 
       const colors = ["#E5B44B", "#D49B2A", "#F7EFE0", "#FFFDF8", "#1B4D3E"];
-      const particles = Array.from({ length: 90 }, () => ({
-        x: canvas.width / 2 + (Math.random() - 0.5) * 120,
-        y: canvas.height / 2,
-        vx: (Math.random() - 0.5) * 11,
-        vy: Math.random() * -12 - 4,
+      const particles = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.35,
+        vx: (Math.random() - 0.5) * 1.6,
+        vy: Math.random() * 2.2 + 1.4,
         size: Math.random() * 7 + 4,
         color: colors[Math.floor(Math.random() * colors.length)],
         rot: Math.random() * 360,
@@ -1841,20 +1880,22 @@
       }
 
       setWishesNote("");
-      list.innerHTML = wishRows
+      const cards = wishRows
         .map((row, index) => {
           const wish = String(row.wish || "").trim();
           const text = wish || row.attendance;
+          const tilt = index % 2 === 0 ? -3.5 : 3.5;
           return `
-            <article class="wish-item">
+            <article class="wish-item" style="--tilt:${tilt}deg">
               <div class="wish-top">
                 <div class="wish-author">${escapeHtml(row.name)}</div>
-                <button type="button" class="wish-listen" data-index="${index}">Тыңдау</button>
+                <button type="button" class="wish-listen" data-index="${index}">Прочитать</button>
               </div>
               <div class="wish-text">${escapeHtml(text)}</div>
             </article>`;
         })
         .join("");
+      list.innerHTML = `<div class="wishes-marquee"><div class="wishes-track">${cards}${cards}</div></div>`;
     }
 
     async function loadRsvps() {
