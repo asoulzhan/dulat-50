@@ -1054,13 +1054,14 @@
     .wishes-track {
       display: flex;
       width: max-content;
-      animation: wishFan 22s linear infinite;
+      animation: wishFan linear infinite;
+      will-change: transform;
     }
 
     .wish-set {
       display: flex;
       align-items: flex-end;
-      padding-left: 48px;
+      flex: 0 0 auto;
     }
 
     .wishes-marquee:hover .wishes-track,
@@ -1069,14 +1070,14 @@
     }
 
     @keyframes wishFan {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(calc(var(--shift) * -1), 0, 0); }
     }
 
     .wish-item {
       flex: 0 0 220px;
       width: 220px;
-      margin-left: -48px;
+      margin-right: -32px;
       background: var(--bg-surface);
       border: 1px solid var(--border-gold);
       border-radius: 16px;
@@ -1901,9 +1902,14 @@
             </article>`;
         })
         .join("");
-      list.innerHTML = `<div class="wishes-marquee"><div class="wishes-track"><div class="wish-set">${cards}</div><div class="wish-set">${cards}</div></div></div>`;
+      list.innerHTML = `<div class="wishes-marquee"><div class="wishes-track"><div class="wish-set">${cards}</div><div class="wish-set" aria-hidden="true">${cards}</div></div></div>`;
       const track = list.querySelector(".wishes-track");
-      if (track) track.style.animationDuration = Math.max(16, wishRows.length * 7) + "s";
+      const set = list.querySelector(".wish-set");
+      if (track && set) {
+        track.style.animation = "none";
+        track.style.setProperty("--shift", set.getBoundingClientRect().width + "px");
+        track.style.animation = "wishFan " + Math.max(16, wishRows.length * 7) + "s linear infinite";
+      }
     }
 
     async function loadRsvps() {
