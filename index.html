@@ -1047,20 +1047,22 @@
     }
 
     .wishes-marquee {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
       overflow: hidden;
-      padding: 28px 0 18px;
+      padding: 36px 0 52px;
     }
 
     .wishes-track {
       display: flex;
       width: max-content;
-      animation: wishFan 26s linear infinite;
+      animation: wishFan 22s linear infinite;
     }
 
     .wish-set {
       display: flex;
       align-items: flex-end;
-      padding-left: 72vw;
+      padding-left: 48px;
     }
 
     .wishes-marquee:hover .wishes-track,
@@ -1086,9 +1088,6 @@
       box-shadow: 0 12px 24px rgba(31, 26, 20, 0.1);
     }
 
-    .wish-set .wish-item:first-child {
-      margin-left: 0;
-    }
 
     .wish-author {
       font-size: 13px;
@@ -1905,6 +1904,8 @@
         })
         .join("");
       list.innerHTML = `<div class="wishes-marquee"><div class="wishes-track"><div class="wish-set">${cards}</div><div class="wish-set">${cards}</div></div></div>`;
+      const track = list.querySelector(".wishes-track");
+      if (track) track.style.animationDuration = Math.max(16, wishRows.length * 7) + "s";
     }
 
     async function loadRsvps() {
