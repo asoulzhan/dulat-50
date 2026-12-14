@@ -1797,7 +1797,7 @@
       SUPABASE_URL.startsWith("https://") &&
       SUPABASE_ANON_KEY &&
       !SUPABASE_ANON_KEY.startsWith("YOUR_");
-    const supabase = supabaseReady && window.supabase
+    const db = supabaseReady && window.supabase
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
       : null;
 
@@ -1830,41 +1830,41 @@
     }
 
     function renderRsvps(rows) {
-      wishRows = rows;
-
-      const wishes = rows.filter((row) => String(row.wish || "").trim());
+      wishRows = rows || [];
       const list = document.getElementById("wishesList");
-      document.getElementById("listenAllBtn").style.display = wishes.length ? "inline-flex" : "none";
+      document.getElementById("listenAllBtn").style.display = wishRows.length ? "inline-flex" : "none";
 
-      if (!wishes.length) {
+      if (!wishRows.length) {
         list.innerHTML = "";
         if (supabaseReady) setWishesNote("Әзірге тілек жоқ. Алғашқы ізгі тілекті сіз жаза аласыз.");
         return;
       }
 
       setWishesNote("");
-      list.innerHTML = wishes
+      list.innerHTML = wishRows
         .map((row, index) => {
+          const wish = String(row.wish || "").trim();
+          const text = wish || row.attendance;
           return `
             <article class="wish-item">
               <div class="wish-top">
                 <div class="wish-author">${escapeHtml(row.name)}</div>
                 <button type="button" class="wish-listen" data-index="${index}">Тыңдау</button>
               </div>
-              <div class="wish-text">${escapeHtml(row.wish)}</div>
+              <div class="wish-text">${escapeHtml(text)}</div>
             </article>`;
         })
         .join("");
     }
 
     async function loadRsvps() {
-      if (!supabase) {
+      if (!db) {
         document.getElementById("listenAllBtn").style.display = "none";
         setWishesNote("Тілектерді барлық қонаққа көрсету үшін index.html ішіндегі SUPABASE_URL және SUPABASE_ANON_KEY мәндерін қойыңыз. Кесте: supabase.sql.");
         return;
       }
 
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("rsvps")
         .select("id, name, attendance, guest_count, wish, created_at")
         .order("created_at", { ascending: false });
@@ -1909,21 +1909,21 @@
     }
 
     function wishSpeech(row) {
-      return `${row.name}. ${row.wish}`;
+      const wish = String(row.wish || "").trim();
+      return wish ? row.name + ". " + wish : row.name + ". " + row.attendance;
     }
 
     document.getElementById("wishesList").addEventListener("click", (event) => {
       const button = event.target.closest(".wish-listen");
       if (!button) return;
-      const row = wishRows.filter((item) => String(item.wish || "").trim())[Number(button.dataset.index)];
+      const row = wishRows[Number(button.dataset.index)];
       if (!row) return;
       speakText(wishSpeech(row), button);
     });
 
     document.getElementById("listenAllBtn").addEventListener("click", () => {
-      const wishes = wishRows.filter((row) => String(row.wish || "").trim());
-      if (!wishes.length) return;
-      speakText(wishes.map(wishSpeech).join(" "), document.getElementById("listenAllBtn"));
+      if (!wishRows.length) return;
+      speakText(wishRows.map(wishSpeech).join(" "), document.getElementById("listenAllBtn"));
     });
 
     function syncAttendanceUi() {
@@ -1959,7 +1959,7 @@
       const submitBtn = document.getElementById("submitBtn");
 
       if (!name) return;
-      if (!supabase) {
+      if (!db) {
         showToast("Алдымен Supabase кілтін қосыңыз");
         return;
       }
@@ -1967,7 +1967,7 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "Жіберілуде...";
 
-      const { error } = await supabase.from("rsvps").insert({
+      const { error } = await db.from("rsvps").insert({
         name,
         attendance,
         guest_count: guestCount,
@@ -1988,8 +1988,8 @@
       showToast("Жауабыңыз қабылданды!");
     }
 
-    if (supabase) {
-      supabase
+    if (db) {
+      db
         .channel("rsvps-live")
         .on("postgres_changes", { event: "*", schema: "public", table: "rsvps" }, () => {
           loadRsvps();
