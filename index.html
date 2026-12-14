@@ -39,7 +39,6 @@
 
     html {
       scroll-behavior: smooth;
-      touch-action: manipulation;
     }
 
     body {
@@ -49,7 +48,6 @@
       line-height: 1.55;
       min-height: 100vh;
       overflow-x: hidden;
-      touch-action: manipulation;
     }
 
     body.locked {
@@ -59,12 +57,18 @@
 
     /* Confetti Canvas */
     #confettiCanvas {
+      display: none;
       position: fixed;
-      inset: 0;
+      left: 0;
+      top: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 9999;
+      z-index: 1;
+    }
+
+    #confettiCanvas.active {
+      display: block;
     }
 
     /* ===================== ENVELOPE OVERLAY ===================== */
@@ -79,9 +83,8 @@
       justify-content: center;
       padding: 24px 20px;
       padding-bottom: calc(24px + env(safe-area-inset-bottom));
-      overflow: hidden;
-      touch-action: manipulation;
-      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+      overflow: visible;
+      transition: opacity 0.45s ease;
     }
 
     .envelope-overlay.opened {
@@ -300,21 +303,6 @@
     @keyframes sealPulse {
       0%, 100% { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(229, 180, 75, 0.55); }
       50% { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), 0 0 0 12px rgba(229, 180, 75, 0); }
-    }
-
-    .cover-tap {
-      position: absolute;
-      inset: 0;
-      z-index: 30;
-      margin: 0;
-      border: 0;
-      background: transparent;
-      color: transparent;
-      font-size: 16px;
-      cursor: pointer;
-      touch-action: manipulation;
-      -webkit-appearance: none;
-      appearance: none;
     }
 
     .open-btn {
@@ -1207,11 +1195,10 @@
 
   <!-- ===================== 3D ENVELOPE COVER ===================== -->
   <div id="envelopeOverlay" class="envelope-overlay">
-    <button type="button" class="cover-tap" id="openInviteBtn" onclick="openInvitation()">Шақыруды ашу</button>
     <div class="env-top-label">Салтанатты шақыру</div>
     <h1 class="env-title">Құрметті қонақ!</h1>
 
-    <div id="envelopeScene" class="envelope-scene">
+    <div id="envelopeScene" class="envelope-scene" onclick="openInvitation()" ontouchend="openInvitation()">
       <div class="envelope-body">
         <div class="envelope-card">
           <div class="env-card-num">50</div>
@@ -1228,9 +1215,31 @@
       </div>
     </div>
 
-    <div class="open-btn">Шақыруды ашу →</div>
+    <button type="button" class="open-btn" id="openInviteBtn" onclick="openInvitation()" ontouchend="openInvitation()">Шақыруды ашу →</button>
     <div class="env-hint">♫ «Әке туралы жыр» — Қазыбек Құрайыш</div>
   </div>
+  <script>
+    function openInvitation() {
+      if (window.__inviteOpening) return;
+      window.__inviteOpening = true;
+      var scene = document.getElementById("envelopeScene");
+      var overlay = document.getElementById("envelopeOverlay");
+      if (scene) scene.classList.add("opening");
+      var audio = document.getElementById("bgMusic");
+      if (audio) {
+        audio.volume = 0.75;
+        var played = audio.play();
+        if (played && played.catch) played.catch(function () {});
+      }
+      setTimeout(function () {
+        if (overlay) overlay.style.display = "none";
+        document.body.classList.remove("locked");
+        document.body.style.overflow = "";
+        document.body.style.height = "";
+        window.scrollTo(0, 0);
+      }, 900);
+    }
+  </script>
 
   <!-- ===================== FIXED TOP HEADER ===================== -->
   <header class="top-bar">
@@ -1632,38 +1641,50 @@
 
     /* ===================== ENVELOPE ANIMATION ===================== */
     function openInvitation() {
-      if (isOpening) return;
+      if (isOpening || window.__inviteOpening) return;
       isOpening = true;
+      window.__inviteOpening = true;
 
-      envelopeScene.classList.add("opening");
-      playMusic();
-      launchConfetti();
+      var scene = document.getElementById("envelopeScene");
+      var overlay = document.getElementById("envelopeOverlay");
+      if (scene) scene.classList.add("opening");
 
-      setTimeout(() => {
-        envelopeOverlay.classList.add("opened");
+      setTimeout(function () {
+        if (overlay) {
+          overlay.classList.add("opened");
+          overlay.style.display = "none";
+        }
         document.body.classList.remove("locked");
+        document.body.style.overflow = "";
+        document.body.style.height = "";
         window.scrollTo(0, 0);
-      }, 1150);
-    }
+      }, 900);
 
-    function onCoverTap() {
-      if (!document.body.classList.contains("locked")) return;
-      openInvitation();
+      try { playMusic(); } catch (err) {}
+      try { launchConfetti(); } catch (err) {}
     }
-    document.addEventListener("click", onCoverTap, true);
-    document.addEventListener("touchend", onCoverTap, true);
 
     function reopenEnvelope() {
       isOpening = false;
-      envelopeScene.classList.remove("opening");
-      envelopeOverlay.classList.remove("opened");
+      window.__inviteOpening = false;
+      var scene = document.getElementById("envelopeScene");
+      var overlay = document.getElementById("envelopeOverlay");
+      if (scene) scene.classList.remove("opening");
+      if (overlay) {
+        overlay.classList.remove("opened");
+        overlay.style.display = "flex";
+        overlay.style.opacity = "1";
+        overlay.style.pointerEvents = "auto";
+      }
       document.body.classList.add("locked");
+      window.scrollTo(0, 0);
     }
 
     /* ===================== GOLD CONFETTI ===================== */
     function launchConfetti() {
       const canvas = document.getElementById("confettiCanvas");
       const ctx = canvas.getContext("2d");
+      canvas.classList.add("active");
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
 
@@ -1709,8 +1730,7 @@
           requestAnimationFrame(draw);
         } else {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
-          canvas.width = 0;
-          canvas.height = 0;
+          canvas.classList.remove("active");
         }
       }
       draw();
