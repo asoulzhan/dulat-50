@@ -59,10 +59,16 @@
     #confettiCanvas {
       position: fixed;
       inset: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+      touch-action: none;
+      z-index: 2500;
+    }
+
+    #confettiCanvas.active {
       width: 100%;
       height: 100%;
-      pointer-events: none;
-      z-index: 9999;
     }
 
     /* ===================== ENVELOPE OVERLAY ===================== */
@@ -76,6 +82,9 @@
       align-items: center;
       justify-content: center;
       padding: 24px 20px;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
     }
 
@@ -309,6 +318,9 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       cursor: pointer;
+      touch-action: manipulation;
+      position: relative;
+      z-index: 6;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -404,6 +416,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      touch-action: manipulation;
       box-shadow: 0 4px 12px rgba(31, 26, 20, 0.06);
       transition: transform 0.2s ease, background 0.2s ease;
     }
@@ -1203,7 +1216,7 @@
       </div>
     </div>
 
-    <button class="open-btn" onclick="openInvitation()">Шақыруды ашу →</button>
+    <button type="button" class="open-btn" id="openInviteBtn">Шақыруды ашу →</button>
     <div class="env-hint">♫ «Әке туралы жыр» — Қазыбек Құрайыш</div>
   </div>
 
@@ -1617,9 +1630,12 @@
       setTimeout(() => {
         envelopeOverlay.classList.add("opened");
         document.body.classList.remove("locked");
-        window.scrollTo({ top: 0, behavior: "instant" });
+        window.scrollTo(0, 0);
       }, 1150);
     }
+
+    document.getElementById("envelopeScene").addEventListener("click", openInvitation);
+    document.getElementById("openInviteBtn").addEventListener("click", openInvitation);
 
     function reopenEnvelope() {
       isOpening = false;
@@ -1632,6 +1648,7 @@
     function launchConfetti() {
       const canvas = document.getElementById("confettiCanvas");
       const ctx = canvas.getContext("2d");
+      canvas.classList.add("active");
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
 
@@ -1677,6 +1694,9 @@
           requestAnimationFrame(draw);
         } else {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.classList.remove("active");
+          canvas.width = 0;
+          canvas.height = 0;
         }
       }
       draw();
