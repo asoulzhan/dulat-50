@@ -2,7 +2,7 @@
 <html lang="kk">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Дулат — 50 жас мерейтойына шақыру</title>
   <meta name="description" content="Асқар тау әкеміз Дулаттың 50 жас мерейтойына арналған салтанатты шақыру. 9 Қаңтар 2027, Dostyk Palace." />
   <meta property="og:title" content="Дулат — 50 жас мерейтойына шақыру" />
@@ -39,6 +39,7 @@
 
     html {
       scroll-behavior: smooth;
+      touch-action: manipulation;
     }
 
     body {
@@ -48,6 +49,7 @@
       line-height: 1.55;
       min-height: 100vh;
       overflow-x: hidden;
+      touch-action: manipulation;
     }
 
     body.locked {
@@ -57,18 +59,12 @@
 
     /* Confetti Canvas */
     #confettiCanvas {
-      display: none;
       position: fixed;
-      left: 0;
-      top: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 1;
-    }
-
-    #confettiCanvas.active {
-      display: block;
+      z-index: 9999;
     }
 
     /* ===================== ENVELOPE OVERLAY ===================== */
@@ -83,8 +79,8 @@
       justify-content: center;
       padding: 24px 20px;
       padding-bottom: calc(24px + env(safe-area-inset-bottom));
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      overflow: hidden;
+      touch-action: manipulation;
       transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
     }
 
@@ -304,6 +300,21 @@
     @keyframes sealPulse {
       0%, 100% { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(229, 180, 75, 0.55); }
       50% { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), 0 0 0 12px rgba(229, 180, 75, 0); }
+    }
+
+    .cover-tap {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      color: transparent;
+      font-size: 16px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-appearance: none;
+      appearance: none;
     }
 
     .open-btn {
@@ -1196,10 +1207,11 @@
 
   <!-- ===================== 3D ENVELOPE COVER ===================== -->
   <div id="envelopeOverlay" class="envelope-overlay">
+    <button type="button" class="cover-tap" id="openInviteBtn" onclick="openInvitation()">Шақыруды ашу</button>
     <div class="env-top-label">Салтанатты шақыру</div>
     <h1 class="env-title">Құрметті қонақ!</h1>
 
-    <div id="envelopeScene" class="envelope-scene" onclick="openInvitation()">
+    <div id="envelopeScene" class="envelope-scene">
       <div class="envelope-body">
         <div class="envelope-card">
           <div class="env-card-num">50</div>
@@ -1216,7 +1228,7 @@
       </div>
     </div>
 
-    <button type="button" class="open-btn" id="openInviteBtn" onclick="openInvitation()">Шақыруды ашу →</button>
+    <div class="open-btn">Шақыруды ашу →</div>
     <div class="env-hint">♫ «Әке туралы жыр» — Қазыбек Құрайыш</div>
   </div>
 
@@ -1634,16 +1646,12 @@
       }, 1150);
     }
 
-    function bindOpen(el) {
-      if (!el) return;
-      el.addEventListener("click", openInvitation);
-      el.addEventListener("touchend", function (event) {
-        event.preventDefault();
-        openInvitation();
-      }, { passive: false });
+    function onCoverTap() {
+      if (!document.body.classList.contains("locked")) return;
+      openInvitation();
     }
-    bindOpen(document.getElementById("envelopeScene"));
-    bindOpen(document.getElementById("openInviteBtn"));
+    document.addEventListener("click", onCoverTap, true);
+    document.addEventListener("touchend", onCoverTap, true);
 
     function reopenEnvelope() {
       isOpening = false;
@@ -1656,7 +1664,6 @@
     function launchConfetti() {
       const canvas = document.getElementById("confettiCanvas");
       const ctx = canvas.getContext("2d");
-      canvas.classList.add("active");
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
 
@@ -1702,7 +1709,6 @@
           requestAnimationFrame(draw);
         } else {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
-          canvas.classList.remove("active");
           canvas.width = 0;
           canvas.height = 0;
         }
