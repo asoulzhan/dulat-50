@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Дулат — 50 жас мерейтойына шақыру</title>
+  <meta name="description" content="Асқар тау әкеміз Дулаттың 50 жас мерейтойына арналған салтанатты шақыру. 9 Қаңтар 2027, Dostyk Palace." />
+  <meta property="og:title" content="Дулат — 50 жас мерейтойына шақыру" />
+  <meta property="og:description" content="9 Қаңтар 2027 • 17:00 Фуршет • 18:00 Тойдың басталуы • Dostyk Palace" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary: #FFFDF8;
+      --bg-surface: #F7EFE0;
+      --accent-gold: #D49B2A;
+      --accent-gold-light: #E5B44B;
+      --accent-gold-dark: #C68B1E;
+      --accent-emerald: #1B4D3E;
+      --accent-emerald-dark: #12362B;
+      --text-primary: #1F1A14;
+      --text-secondary: #5C5246;
+      --border-gold: rgba(212, 155, 42, 0.45);
+      --gold-gradient: linear-gradient(135deg, #E5B44B 0%, #C68B1E 100%);
+      --font-heading: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: #EFE9DC;
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ===================== ENVELOPE OVERLAY ===================== */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: radial-gradient(circle at 50% 25%, #23614E 0%, var(--accent-emerald) 55%, var(--accent-emerald-dark) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+    }
+
+    .envelope-overlay.opened {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .env-top-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #E5B44B;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .env-title {
+      font-family: var(--font-heading);
+      font-size: 34px;
+      font-weight: 600;
+      color: #FFFDF8;
+      text-align: center;
+      margin-bottom: 28px;
+      letter-spacing: 0.03em;
+    }
+
+    /* 3D Envelope Scene */
+    .envelope-scene {
+      position: relative;
+      width: 310px;
+      max-width: 88vw;
+      height: 215px;
+      perspective: 1200px;
+      margin-bottom: 34px;
+      cursor: pointer;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #1F5746 0%, #143D31 100%);
+      border-radius: 14px;
+      border: 1.5px solid rgba(229, 180, 75, 0.6);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.42), inset 0 0 0 6px rgba(212, 155, 42, 0.12);
+    }
+
+    /* Inner Card rising up */
+    .envelope-card {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      height: 185px;
+      background: var(--bg-primary);
+      border-radius: 10px;
+      border: 1px solid rgba(212, 155, 42, 0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      z-index: 2;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, box-shadow 0.85s ease 0.35s;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .envelope-scene.opening .envelope-card {
+      transform: translateY(-95px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+    }
+
+    .env-card-num {
+      font-family: var(--font-heading);
+      font-size: 58px;
+      font-weight: 700;
+      line-height: 0.92;
+      color: #B3770F;
+      background: linear-gradient(180deg, #D99B26 0%, #B3770F 55%, #7F5106 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(127, 81, 6, 0.25));
+    }
+
+    .env-card-sub {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-emerald);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .env-card-name {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    .env-card-date {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Front Pocket Flaps */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 14px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #1E5645 0%, #153F32 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-top: 1px solid rgba(229, 180, 75, 0.5);
+    }
+
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 253, 248, 0.04) 0%, transparent 50%),
+        linear-gradient(225deg, rgba(255, 253, 248, 0.04) 0%, transparent 50%);
+      clip-path: polygon(0 0, 50% 52%, 0 100%, 100% 100%, 50% 52%, 100% 0);
+    }
+
+    /* Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      z-index: 4;
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .envelope-flap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #256854 0%, #1B4D3E 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.28));
+    }
+
+    .envelope-scene.opening .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Golden Wax Seal */
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 104px;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #F4CE6A 0%, #D49B2A 55%, #9B6A12 100%);
+      border: 2px solid #FBE39E;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42), inset 0 2px 6px rgba(255, 255, 255, 0.5);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+      animation: sealPulse 2.4s infinite ease-in-out;
+    }
+
+    .wax-seal-num {
+      font-family: var(--font-heading);
+      font-size: 26px;
+      font-weight: 700;
+      color: #422B05;
+      line-height: 1;
+    }
+
+    .wax-seal-txt {
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #422B05;
+      text-transform: uppercase;
+    }
+
+    .envelope-scene.opening .wax-seal {
+      transform: translate(-50%, -50%) scale(1.35);
+      opacity: 0;
+      animation: none;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(229, 180, 75, 0.55); }
+      50% { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), 0 0 0 12px rgba(229, 180, 75, 0); }
+    }
+
+    .open-btn {
+      background: var(--gold-gradient);
+      color: #FFFDF8;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 34px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-btn:active {
+      transform: scale(0.97);
+    }
+
+    .env-hint {
+      margin-top: 16px;
+      font-size: 12px;
+      color: rgba(255, 253, 248, 0.72);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ===================== MAIN PAGE WRAPPER ===================== */
+    .app-shell {
+      position: relative;
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg-primary);
+      box-shadow: 0 0 40px rgba(31, 26, 20, 0.08);
+      padding: 76px 16px 40px;
+    }
+
+    /* Outer Gold Frame */
+    .outer-frame {
+      position: relative;
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 28px 18px 24px;
+      background: var(--bg-primary);
+    }
+
+    /* SVG Corner Ornaments */
+    .corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      color: var(--accent-gold);
+      pointer-events: none;
+    }
+    .corner-tl { top: 8px; left: 8px; }
+    .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .corner-br { bottom: 8px; right: 8px; transform: scale(-1); }
+
+    /* ===================== FIXED HEADER ===================== */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 62px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 253, 248, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 155, 42, 0.2);
+      z-index: 1000;
+    }
+
+    .top-bar-title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      letter-spacing: 0.04em;
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-primary);
+      color: var(--accent-emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(31, 26, 20, 0.06);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    .icon-btn.music-active {
+      background: var(--gold-gradient);
+      color: #FFFDF8;
+      border-color: transparent;
+    }
+
+    /* ===================== COMMON TYPOGRAPHY & DIVIDERS ===================== */
+    .section {
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-emerald);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px auto 18px;
+      color: var(--accent-gold);
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      height: 1px;
+      width: 54px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    }
+
+    .card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 24px rgba(31, 26, 20, 0.04);
+    }
+
+    .card-white {
+      background: #FFFFFF;
+    }
+
+    /* ===================== HERO SECTION ===================== */
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero-eyebrow span {
+      height: 1px;
+      width: 28px;
+      background: var(--accent-gold);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .hero-age {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 12px;
+      margin: 4px 0 0;
+    }
+
+    .hero-number {
+      font-family: var(--font-heading);
+      font-size: 96px;
+      font-weight: 700;
+      line-height: 0.9;
+      color: #8A5608;
+      text-shadow: 0 6px 16px rgba(138, 86, 8, 0.22);
+    }
+
+    .hero-age-word {
+      font-family: var(--font-heading);
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1;
+      color: #8A5608;
+    }
+
+    .hero-anniversary {
+      font-family: var(--font-heading);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent-emerald);
+      margin-top: 18px;
+    }
+
+    .hero-name {
+      font-family: var(--font-heading);
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 8px 0 14px;
+      line-height: 1.05;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-surface);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .music-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(212, 155, 42, 0.12);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    /* ===================== INVITATION TEXT ===================== */
+    .invite-lead {
+      font-family: var(--font-heading);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .invite-body {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .invite-body strong {
+      color: var(--accent-emerald);
+      font-weight: 700;
+    }
+
+    /* ===================== CALENDAR ===================== */
+    .cal-subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .cal-month {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-emerald);
+      margin-bottom: 14px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .cal-day-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-bottom: 6px;
+    }
+
+    .cal-cell {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .cal-cell.active {
+      background: var(--gold-gradient);
+      color: #FFFDF8;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(212, 155, 42, 0.45);
+      position: relative;
+    }
+
+    .cal-cell.active::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-gold);
+    }
+
+    .start-time-block {
+      margin: 22px 0 18px;
+    }
+
+    .start-time-val {
+      font-family: var(--font-heading);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+
+    /* ===================== COUNTDOWN (EMERALD) ===================== */
+    .emerald-card {
+      position: relative;
+      background: linear-gradient(145deg, #1E5746 0%, var(--accent-emerald) 60%, var(--accent-emerald-dark) 100%);
+      color: #FFFDF8;
+      border-radius: 20px;
+      padding: 24px 16px;
+      border: 1px solid rgba(229, 180, 75, 0.55);
+      box-shadow: 0 14px 30px rgba(27, 77, 62, 0.24);
+    }
+
+    .countdown-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #E5B44B;
+      margin-bottom: 14px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .cd-box {
+      background: rgba(255, 253, 248, 0.08);
+      border: 1px solid rgba(229, 180, 75, 0.45);
+      border-radius: 14px;
+      padding: 12px 4px;
+    }
+
+    .cd-num {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      color: #FFFDF8;
+    }
+
+    .cd-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #E5B44B;
+      margin-top: 5px;
+    }
+
+    /* ===================== PROGRAM TIMELINE ===================== */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .timeline-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--gold-gradient);
+      color: #FFFDF8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(212, 155, 42, 0.3);
+    }
+
+    .timeline-time {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      line-height: 1;
+    }
+
+    .timeline-desc {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    /* ===================== DRESS CODE ===================== */
+    .dresscode-pill {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: var(--accent-emerald);
+      color: #FFFDF8;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .dresscode-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .palette-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 4px 10px rgba(31, 26, 20, 0.14);
+    }
+
+    /* ===================== LOCATION & PHOTO ===================== */
+    .venue-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-gold);
+      margin-bottom: 18px;
+      background: linear-gradient(145deg, #1E5746 0%, #12362B 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .venue-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .venue-photo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #E5B44B;
+      text-align: center;
+    }
+
+    .venue-photo-fallback span {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FFFDF8;
+      margin-top: 8px;
+    }
+
+    .venue-address {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .venue-name {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 22px;
+      border-radius: 999px;
+      border: none;
+      background: var(--gold-gradient);
+      color: #FFFDF8;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(212, 155, 42, 0.32);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .map-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-outline:active {
+      background: var(--bg-surface);
+    }
+
+    /* ===================== HOSTS ===================== */
+    .hosts-value {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    /* ===================== RSVP FORM ===================== */
+    .form-intro {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border-gold);
+      background: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(212, 155, 42, 0.18);
+    }
+
+    .form-textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .radio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .radio-option input {
+      accent-color: var(--accent-gold);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .rsvp-success {
+      display: none;
+      padding: 20px 10px;
+      text-align: center;
+    }
+
+    .rsvp-success-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      color: #E5B44B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .rsvp-success h3 {
+      font-family: var(--font-heading);
+      font-size: 30px;
+      color: var(--accent-emerald);
+      margin-bottom: 6px;
+    }
+
+    .rsvp-success p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* ===================== WISHES WALL ===================== */
+    .wishes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .wish-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .wish-author {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      margin-bottom: 4px;
+    }
+
+    .wish-text {
+      font-size: 14.5px;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .wish-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .wish-meta {
+      margin-top: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--accent-gold-dark);
+    }
+
+    .wish-listen,
+    .wish-listen-all {
+      flex-shrink: 0;
+      border: 1px solid var(--border-gold);
+      background: #FFFFFF;
+      color: var(--accent-emerald);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .wish-listen.speaking,
+    .wish-listen-all.speaking {
+      background: var(--gold-gradient);
+      color: #FFFDF8;
+      border-color: transparent;
+    }
+
+    .wishes-toolbar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .wishes-empty,
+    .wishes-note {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .guest-total-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 22px 18px 18px;
+    }
+
+    .guest-total-num {
+      font-family: var(--font-heading);
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 0.9;
+      color: #8A5608;
+      margin: 6px 0 4px;
+    }
+
+    .guest-total-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 768px) {
+      .app-shell,
+      .top-bar {
+        max-width: 520px;
+      }
+    }
+
+    /* ===================== FOOTER EMERALD CARD ===================== */
+    .footer-title {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      font-weight: 700;
+      color: #E5B44B;
+      margin-bottom: 8px;
+    }
+
+    .footer-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255, 253, 248, 0.92);
+    }
+
+    /* ===================== TOAST ===================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--accent-emerald);
+      color: #FFFDF8;
+      border: 1px solid rgba(229, 180, 75, 0.6);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+      z-index: 3000;
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- Background Audio -->
+  <audio id="bgMusic" src="music.mp3?v=2" loop preload="auto"></audio>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">Мекен-жай көшірілді</div>
+
+  <!-- ===================== 3D ENVELOPE COVER ===================== -->
+  <div id="envelopeOverlay" class="envelope-overlay">
+    <div class="env-top-label">Салтанатты шақыру</div>
+    <h1 class="env-title">Құрметті қонақ!</h1>
+
+    <div id="envelopeScene" class="envelope-scene" onclick="openInvitation()">
+      <div class="envelope-body">
+        <div class="envelope-card">
+          <div class="env-card-num">50</div>
+          <div class="env-card-sub">Жас мерейтой</div>
+          <div class="env-card-name">Дулат</div>
+          <div class="env-card-date">9 Қаңтар 2027 • 18:00</div>
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">
+          <span class="wax-seal-num">50</span>
+          <span class="wax-seal-txt">Мөр</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="open-btn" onclick="openInvitation()">Шақыруды ашу →</button>
+    <div class="env-hint">♫ «Әке туралы жыр» — Қазыбек Құрайыш</div>
+  </div>
+
+  <!-- ===================== FIXED TOP HEADER ===================== -->
+  <header class="top-bar">
+    <button class="icon-btn" onclick="reopenEnvelope()" aria-label="Конвертке оралу" title="Конвертке оралу">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+
+    <div class="top-bar-title">Дулат • 50 жас</div>
+
+    <div class="top-bar-actions">
+      <button class="icon-btn" onclick="shareInvite()" aria-label="Бөлісу" title="Бөлісу">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      </button>
+      <button id="musicToggleBtn" class="icon-btn" onclick="toggleMusic()" aria-label="Әуенді қосу/өшіру" title="Әуенді қосу/өшіру">
+        <svg id="iconPlay" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <svg id="iconPause" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="app-shell">
+    <div class="outer-frame">
+      <!-- Kazakh Geometric SVG Corners -->
+      <svg class="corner corner-tl" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 38V6C2 3.8 3.8 2 6 2H38M9 30V13C9 10.8 10.8 9 13 9H30M16 22V16H22"/></svg>
+      <svg class="corner corner-tr" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 38V6C2 3.8 3.8 2 6 2H38M9 30V13C9 10.8 10.8 9 13 9H30M16 22V16H22"/></svg>
+      <svg class="corner corner-bl" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 38V6C2 3.8 3.8 2 6 2H38M9 30V13C9 10.8 10.8 9 13 9H30M16 22V16H22"/></svg>
+      <svg class="corner corner-br" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 38V6C2 3.8 3.8 2 6 2H38M9 30V13C9 10.8 10.8 9 13 9H30M16 22V16H22"/></svg>
+
+      <!-- 1. HERO -->
+      <section class="section">
+        <div class="hero-eyebrow">
+          <span></span>
+          <div class="eyebrow">Салтанатты шақыру</div>
+          <span></span>
+        </div>
+
+        <div class="hero-subtitle">Асқар тау әкеміз</div>
+        <div class="hero-age">
+          <span class="hero-number">50</span>
+          <span class="hero-age-word">жас</span>
+        </div>
+        <div class="hero-anniversary">мерейтойы</div>
+
+        <div class="ornament-divider">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z"/></svg>
+        </div>
+
+        <h2 class="hero-name">Дулат</h2>
+
+        <div class="date-pill">9 Қаңтар 2027 • 18:00</div>
+        <br />
+        <div class="music-badge" onclick="toggleMusic()">
+          <span>♫</span>
+          <span id="musicStatusText">ӘУЕН: Әке туралы жыр</span>
+        </div>
+      </section>
+
+      <!-- 2. INVITATION TEXT -->
+      <section class="section">
+        <div class="card card-white">
+          <p class="invite-lead">
+            Құрметті қонақтар, аналар, бауырлар, ағайын-туыс, достар, сыныптастар, әріптестер мен көршілер!
+          </p>
+          <div class="ornament-divider">❖</div>
+          <p class="invite-body">
+            Сіздерді сүйікті жар, асқар тау әкеміздің <strong>50 жас мерейтойына</strong> арналған салтанатты ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. CALENDAR & COUNTDOWN -->
+      <section class="section">
+        <h3 class="section-title">Той салтанаты</h3>
+        <div class="cal-subtitle">9 Қаңтар | 2027 жыл • Сенбі</div>
+
+        <div class="card card-white">
+          <div class="cal-month">Қаңтар 2027</div>
+          <div class="cal-grid">
+            <div class="cal-day-name">Дс</div>
+            <div class="cal-day-name">Сс</div>
+            <div class="cal-day-name">Ср</div>
+            <div class="cal-day-name">Бс</div>
+            <div class="cal-day-name">Жм</div>
+            <div class="cal-day-name">Сн</div>
+            <div class="cal-day-name">Жк</div>
+
+            <!-- Jan 1, 2027 is Friday -->
+            <div></div><div></div><div></div><div></div>
+            <div class="cal-cell">1</div>
+            <div class="cal-cell">2</div>
+            <div class="cal-cell">3</div>
+            <div class="cal-cell">4</div>
+            <div class="cal-cell">5</div>
+            <div class="cal-cell">6</div>
+            <div class="cal-cell">7</div>
+            <div class="cal-cell">8</div>
+            <div class="cal-cell active">9</div>
+            <div class="cal-cell">10</div>
+            <div class="cal-cell">11</div>
+            <div class="cal-cell">12</div>
+            <div class="cal-cell">13</div>
+            <div class="cal-cell">14</div>
+            <div class="cal-cell">15</div>
+            <div class="cal-cell">16</div>
+            <div class="cal-cell">17</div>
+            <div class="cal-cell">18</div>
+            <div class="cal-cell">19</div>
+            <div class="cal-cell">20</div>
+            <div class="cal-cell">21</div>
+            <div class="cal-cell">22</div>
+            <div class="cal-cell">23</div>
+            <div class="cal-cell">24</div>
+            <div class="cal-cell">25</div>
+            <div class="cal-cell">26</div>
+            <div class="cal-cell">27</div>
+            <div class="cal-cell">28</div>
+            <div class="cal-cell">29</div>
+            <div class="cal-cell">30</div>
+            <div class="cal-cell">31</div>
+          </div>
+        </div>
+
+        <div class="start-time-block">
+          <div class="eyebrow">Басталу уақыты</div>
+          <div class="start-time-val">18:00</div>
+        </div>
+
+        <div class="emerald-card">
+          <div class="countdown-title">Той салтанатына дейін:</div>
+          <div class="countdown-grid">
+            <div class="cd-box">
+              <div id="cdDays" class="cd-num">00</div>
+              <div class="cd-label">Күн</div>
+            </div>
+            <div class="cd-box">
+              <div id="cdHours" class="cd-num">00</div>
+              <div class="cd-label">Сағат</div>
+            </div>
+            <div class="cd-box">
+              <div id="cdMins" class="cd-num">00</div>
+              <div class="cd-label">Минут</div>
+            </div>
+            <div class="cd-box">
+              <div id="cdSecs" class="cd-num">00</div>
+              <div class="cd-label">Секунд</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROGRAM -->
+      <section class="section">
+        <h3 class="section-title">Той бағдарламасы</h3>
+        <div class="ornament-divider">❖</div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20"/><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 6v4"/><path d="M10 6h4"/></svg>
+            </div>
+            <div>
+              <div class="timeline-time">17:00</div>
+              <div class="timeline-desc">Қонақтарды қарсы алу, фуршет</div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M12 11v11"/><path d="M17 2H7l1 9a4 4 0 0 0 8 0l1-9Z"/></svg>
+            </div>
+            <div>
+              <div class="timeline-time">18:00</div>
+              <div class="timeline-desc">Тойдың салтанатты басталуы</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. DRESS CODE -->
+      <section class="section">
+        <h3 class="section-title">Дресс-код</h3>
+        <div class="ornament-divider">❖</div>
+
+        <div class="card">
+          <div class="dresscode-pill">Ұлттық нақыштағы киім</div>
+          <p class="dresscode-text">
+            Кешіміздің сәнін келтіріп, ұлттық ою-өрнегі бар немесе заманауи қазақы стильдегі киіммен келулеріңізді сұраймыз.
+          </p>
+          <div class="palette-row" aria-label="Ұсынылатын түстер">
+            <div class="swatch" style="background:#1B4D3E;" title="Зүбәржат"></div>
+            <div class="swatch" style="background:#D49B2A;" title="Алтын"></div>
+            <div class="swatch" style="background:#F7EFE0;" title="Шампань"></div>
+            <div class="swatch" style="background:#FFFDF8;" title="Піл сүйегі"></div>
+            <div class="swatch" style="background:#1F1A14;" title="Графит"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5c. WISHES WALL (барлық қонаққа бірдей) -->
+      <section id="wishesSection" class="section">
+        <h3 class="section-title">Ізгі тілектер</h3>
+        <div class="ornament-divider">❖</div>
+        <div class="wishes-toolbar">
+          <button type="button" id="listenAllBtn" class="wish-listen-all" style="display:none;">Барлық тілекті тыңдау</button>
+        </div>
+        <div id="wishesNote" class="wishes-note" hidden></div>
+        <div id="wishesList" class="wishes-list"></div>
+      </section>
+
+      <!-- 6. LOCATION -->
+      <section class="section">
+        <h3 class="section-title">Мекен-жайымыз</h3>
+        <div class="ornament-divider">❖</div>
+
+        <div class="card card-white">
+          <div class="venue-photo-wrap">
+            <img
+              src="restaurant.jpg"
+              alt="Dostyk Palace мейрамханасы"
+              onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='flex';"
+            />
+            <div id="photoFallback" class="venue-photo-fallback">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+              <span>DOSTYK PALACE</span>
+            </div>
+          </div>
+
+          <p class="venue-address">Алматы қаласы,<br />Исмаилова көшесі, 29Б</p>
+          <div class="venue-name">«Dostyk Palace»<br />мейрамханасы</div>
+
+          <a
+            class="btn-primary"
+            href="https://2gis.kz/almaty/search/Dostyk%20Palace%20%D0%98%D1%81%D0%BC%D0%B0%D0%B8%D0%BB%D0%BE%D0%B2%D0%B0%2029%D0%91"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            2GIS-тен ашу
+          </a>
+
+          <div class="map-btn-row">
+            <a
+              class="btn-outline"
+              href="https://yandex.kz/maps/?text=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%20%D0%98%D1%81%D0%BC%D0%B0%D0%B8%D0%BB%D0%BE%D0%B2%D0%B0%2029%D0%91%20Dostyk%20Palace"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Яндекс Карта
+            </a>
+            <button type="button" class="btn-outline" onclick="copyAddress()">
+              Мекен-жайды көшіру
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. HOSTS -->
+      <section class="section">
+        <div class="eyebrow">Той иелері:</div>
+        <div class="hosts-value">Жұбайы мен балалары</div>
+        <div class="ornament-divider">❖</div>
+      </section>
+
+      <!-- 8. RSVP FORM -->
+      <section class="section">
+        <div class="card">
+          <h3 class="section-title">Сауалнама</h3>
+          <p class="form-intro">Төмендегі форманы толтырып, тойға қатысуыңызды растауыңызды сұраймыз</p>
+
+          <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)">
+            <div class="form-group">
+              <label class="form-label" for="guestName">
+                Аты-жөніңіз (жұбайыңызбен келетін болсаңыз, есімдеріңізді бірге жазуыңызды өтінеміз)
+              </label>
+              <input
+                id="guestName"
+                class="form-input"
+                type="text"
+                placeholder="Мысалы: Арман мен Айгүл"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Тойға келесіз бе?</label>
+              <div class="radio-stack">
+                <label class="radio-option">
+                  <input type="radio" name="attendance" value="Әрине, келемін" checked />
+                  <span>Әрине, келемін</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="attendance" value="Жұбайыммен барамын" />
+                  <span>Жұбайыммен барамын</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="attendance" value="Өкінішке орай, келе алмаймын" />
+                  <span>Өкінішке орай, келе алмаймын</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group" id="guestCountGroup">
+              <label class="form-label" for="guestCount">Келетін адам саны</label>
+              <input
+                id="guestCount"
+                class="form-input"
+                type="number"
+                min="1"
+                max="30"
+                value="1"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="guestWish">Ақ тілегіңіз (қалауыңызша)</label>
+              <textarea
+                id="guestWish"
+                class="form-textarea"
+                placeholder="Дулат ағаға арналған жылы лебізіңіз..."
+              ></textarea>
+            </div>
+
+            <button id="submitBtn" type="submit" class="btn-primary">Жауап жіберу</button>
+          </form>
+
+          <div id="rsvpSuccess" class="rsvp-success">
+            <div class="rsvp-success-icon">✓</div>
+            <h3>Рақмет!</h3>
+            <p>Жауабыңыз сәтті қабылданды. Сізді ақ дастарханымызда асыға күтеміз!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. FOOTER EMERALD CARD -->
+      <section class="section">
+        <div class="emerald-card">
+          <h3 class="footer-title">Құрметті қонақтар!</h3>
+          <div class="ornament-divider">❖</div>
+          <p class="footer-text">
+            Кешіміз өте қызықты өтеді — көңілді ойындар, тосынсыйлар және ерекше атмосфера сіздерді күтуде. Бұл күн сіздермен бірге одан да жарқын болмақ!
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    /* ================================================================
+       SUPABASE — ОСЫ ЖЕРГЕ ҚОЙЫҢЫЗ
+       1) supabase.com → жоба → Project Settings → API
+       2) Project URL  → SUPABASE_URL
+       3) anon public key → SUPABASE_ANON_KEY
+       Кесте мен RLS: supabase.sql файлын SQL Editor-ға қойып Run басыңыз.
+       ================================================================ */
+    const SUPABASE_URL = "https://vnmqrnateunkgefhtcua.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_JMWrj66shbDOPnnl6CuY7Q_gmcyTKKH";
+
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const iconPlay = document.getElementById("iconPlay");
+    const iconPause = document.getElementById("iconPause");
+    const musicStatusText = document.getElementById("musicStatusText");
+    const envelopeOverlay = document.getElementById("envelopeOverlay");
+    const envelopeScene = document.getElementById("envelopeScene");
+
+    let isMusicPlaying = false;
+    let isOpening = false;
+
+    function updateMusicUI(playing) {
+      isMusicPlaying = playing;
+      iconPlay.style.display = playing ? "none" : "block";
+      iconPause.style.display = playing ? "block" : "none";
+      musicToggleBtn.classList.toggle("music-active", playing);
+      musicStatusText.textContent = playing
+        ? "ОЙНАП ТҰР: Әке туралы жыр"
+        : "ӘУЕН: Әке туралы жыр (қосу)";
+    }
+
+    function playMusic() {
+      bgMusic.volume = 0.75;
+      const promise = bgMusic.play();
+      if (promise !== undefined) {
+        promise
+          .then(() => updateMusicUI(true))
+          .catch(() => updateMusicUI(false));
+      }
+    }
+
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        bgMusic.pause();
+        updateMusicUI(false);
+      } else {
+        playMusic();
+      }
+    }
+
+    /* ===================== ENVELOPE ANIMATION ===================== */
+    function openInvitation() {
+      if (isOpening) return;
+      isOpening = true;
+
+      envelopeScene.classList.add("opening");
+      playMusic();
+      launchConfetti();
+
+      setTimeout(() => {
+        envelopeOverlay.classList.add("opened");
+        document.body.classList.remove("locked");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }, 1150);
+    }
+
+    function reopenEnvelope() {
+      isOpening = false;
+      envelopeScene.classList.remove("opening");
+      envelopeOverlay.classList.remove("opened");
+      document.body.classList.add("locked");
+    }
+
+    /* ===================== GOLD CONFETTI ===================== */
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#E5B44B", "#D49B2A", "#F7EFE0", "#FFFDF8", "#1B4D3E"];
+      const particles = Array.from({ length: 90 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 120,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 11,
+        vy: Math.random() * -12 - 4,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 12,
+        alpha: 1
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.rot += p.vrot;
+          if (frame > 45) p.alpha -= 0.018;
+
+          if (p.alpha > 0) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          }
+        });
+
+        frame++;
+        if (alive && frame < 140) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    /* ===================== COUNTDOWN (2027-01-09 18:00 UTC+5) ===================== */
+    const targetDate = new Date("2027-01-09T18:00:00+05:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ===================== TOAST, COPY & SHARE ===================== */
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function copyAddress() {
+      const address = "Алматы қаласы, Исмаилова көшесі, 29Б, Dostyk Palace мейрамханасы";
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(address).then(() => showToast("Мекен-жай көшірілді"));
+      } else {
+        showToast("Мекен-жай көшірілді");
+      }
+    }
+
+    function shareInvite() {
+      const shareData = {
+        title: "Дулат — 50 жас мерейтойына шақыру",
+        text: "Сіздерді әкеміз Дулаттың 50 жас мерейтойына шақырамыз! 9 Қаңтар 2027, Dostyk Palace.",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).then(() => showToast("Сілтеме көшірілді"));
+      }
+    }
+
+    /* ===================== SUPABASE RSVP & WISHES ===================== */
+    const CANNOT_ATTEND = "Өкінішке орай, келе алмаймын";
+    const supabaseReady =
+      SUPABASE_URL.startsWith("https://") &&
+      SUPABASE_ANON_KEY &&
+      !SUPABASE_ANON_KEY.startsWith("YOUR_");
+    const supabase = supabaseReady && window.supabase
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    let wishRows = [];
+    let speakingButton = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
+    }
+
+    function isComing(row) {
+      return row.attendance !== CANNOT_ATTEND && Number(row.guest_count) > 0;
+    }
+
+    function setWishesNote(message) {
+      const note = document.getElementById("wishesNote");
+      if (!message) {
+        note.hidden = true;
+        note.textContent = "";
+        return;
+      }
+      note.hidden = false;
+      note.textContent = message;
+    }
+
+    function renderRsvps(rows) {
+      wishRows = rows;
+
+      const wishes = rows.filter((row) => String(row.wish || "").trim());
+      const list = document.getElementById("wishesList");
+      document.getElementById("listenAllBtn").style.display = wishes.length ? "inline-flex" : "none";
+
+      if (!wishes.length) {
+        list.innerHTML = "";
+        if (supabaseReady) setWishesNote("Әзірге тілек жоқ. Алғашқы ізгі тілекті сіз жаза аласыз.");
+        return;
+      }
+
+      setWishesNote("");
+      list.innerHTML = wishes
+        .map((row, index) => {
+          return `
+            <article class="wish-item">
+              <div class="wish-top">
+                <div class="wish-author">${escapeHtml(row.name)}</div>
+                <button type="button" class="wish-listen" data-index="${index}">Тыңдау</button>
+              </div>
+              <div class="wish-text">${escapeHtml(row.wish)}</div>
+            </article>`;
+        })
+        .join("");
+    }
+
+    async function loadRsvps() {
+      if (!supabase) {
+        document.getElementById("listenAllBtn").style.display = "none";
+        setWishesNote("Тілектерді барлық қонаққа көрсету үшін index.html ішіндегі SUPABASE_URL және SUPABASE_ANON_KEY мәндерін қойыңыз. Кесте: supabase.sql.");
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from("rsvps")
+        .select("id, name, attendance, guest_count, wish, created_at")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        setWishesNote("Тілектер жүктелмеді. Supabase кестесі мен RLS рұқсатын supabase.sql бойынша тексеріңіз.");
+        console.error(error);
+        return;
+      }
+
+      renderRsvps(data || []);
+    }
+
+    function pickVoice() {
+      const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      return (
+        voices.find((voice) => voice.lang.toLowerCase().startsWith("kk")) ||
+        voices.find((voice) => voice.lang.toLowerCase().startsWith("ru")) ||
+        null
+      );
+    }
+
+    function speakText(text, button) {
+      if (!window.speechSynthesis) {
+        showToast("Бұл құрылғыда дауыстап оқу жоқ");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      if (speakingButton) speakingButton.classList.remove("speaking");
+      const utterance = new SpeechSynthesisUtterance(text);
+      const voice = pickVoice();
+      utterance.lang = voice ? voice.lang : "kk-KZ";
+      if (voice) utterance.voice = voice;
+      utterance.rate = 0.95;
+      speakingButton = button || null;
+      if (button) button.classList.add("speaking");
+      utterance.onend = () => {
+        if (button) button.classList.remove("speaking");
+        if (speakingButton === button) speakingButton = null;
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function wishSpeech(row) {
+      return `${row.name}. ${row.wish}`;
+    }
+
+    document.getElementById("wishesList").addEventListener("click", (event) => {
+      const button = event.target.closest(".wish-listen");
+      if (!button) return;
+      const row = wishRows.filter((item) => String(item.wish || "").trim())[Number(button.dataset.index)];
+      if (!row) return;
+      speakText(wishSpeech(row), button);
+    });
+
+    document.getElementById("listenAllBtn").addEventListener("click", () => {
+      const wishes = wishRows.filter((row) => String(row.wish || "").trim());
+      if (!wishes.length) return;
+      speakText(wishes.map(wishSpeech).join(" "), document.getElementById("listenAllBtn"));
+    });
+
+    function syncAttendanceUi() {
+      const checked = document.querySelector('input[name="attendance"]:checked');
+      if (!checked) return;
+      const coming = checked.value !== CANNOT_ATTEND;
+      const group = document.getElementById("guestCountGroup");
+      const countInput = document.getElementById("guestCount");
+      group.style.display = coming ? "block" : "none";
+      countInput.required = coming;
+      if (!coming) {
+        countInput.value = "0";
+        return;
+      }
+      if (checked.value === "Жұбайыммен барамын" && Number(countInput.value) < 2) countInput.value = "2";
+      if (checked.value === "Әрине, келемін" && Number(countInput.value) < 1) countInput.value = "1";
+    }
+
+    document.querySelectorAll('input[name="attendance"]').forEach((input) => {
+      input.addEventListener("change", syncAttendanceUi);
+    });
+    syncAttendanceUi();
+
+    async function handleRsvpSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const attendance = document.querySelector('input[name="attendance"]:checked').value;
+      const wish = document.getElementById("guestWish").value.trim();
+      const coming = attendance !== CANNOT_ATTEND;
+      const guestCount = coming
+        ? Math.max(1, Math.min(30, Number(document.getElementById("guestCount").value) || 1))
+        : 0;
+      const submitBtn = document.getElementById("submitBtn");
+
+      if (!name) return;
+      if (!supabase) {
+        showToast("Алдымен Supabase кілтін қосыңыз");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Жіберілуде...";
+
+      const { error } = await supabase.from("rsvps").insert({
+        name,
+        attendance,
+        guest_count: guestCount,
+        wish: wish || null
+      });
+
+      if (error) {
+        console.error(error);
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Жауап жіберу";
+        showToast("Сақталмады. Supabase баптауын тексеріңіз");
+        return;
+      }
+
+      await loadRsvps();
+      document.getElementById("rsvpForm").style.display = "none";
+      document.getElementById("rsvpSuccess").style.display = "block";
+      showToast("Жауабыңыз қабылданды!");
+    }
+
+    if (supabase) {
+      supabase
+        .channel("rsvps-live")
+        .on("postgres_changes", { event: "*", schema: "public", table: "rsvps" }, () => {
+          loadRsvps();
+        })
+        .subscribe();
+      setInterval(loadRsvps, 45000);
+    }
+
+    if (window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = () => pickVoice();
+    }
+
+    window.openInvitation = openInvitation;
+    window.reopenEnvelope = reopenEnvelope;
+    window.toggleMusic = toggleMusic;
+    window.shareInvite = shareInvite;
+    window.copyAddress = copyAddress;
+    window.handleRsvpSubmit = handleRsvpSubmit;
+
+    loadRsvps();
+  </script>
+</body>
+</html>
