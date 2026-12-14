@@ -153,13 +153,13 @@
       padding: 16px;
       text-align: center;
       z-index: 2;
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, box-shadow 0.85s ease 0.35s;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s, box-shadow 1s ease 0.55s;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
     }
 
     .envelope-scene.opening .envelope-card {
       z-index: 6;
-      transform: translateY(-128px);
+      transform: translateY(-78px);
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
     }
 
@@ -249,7 +249,7 @@
       height: 120px;
       z-index: 4;
       transform-origin: top center;
-      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
       transform-style: preserve-3d;
     }
 
@@ -265,7 +265,7 @@
     }
 
     .envelope-scene.opening .envelope-flap {
-      transform: rotateX(-155deg);
+      transform: rotateX(-108deg);
       z-index: 1;
     }
 
@@ -1048,16 +1048,19 @@
 
     .wishes-marquee {
       overflow: hidden;
-      padding: 18px 0 10px;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      padding: 28px 0 18px;
     }
 
     .wishes-track {
       display: flex;
-      gap: 16px;
       width: max-content;
-      animation: wishFan 36s linear infinite;
+      animation: wishFan 26s linear infinite;
+    }
+
+    .wish-set {
+      display: flex;
+      align-items: flex-end;
+      padding-left: 72vw;
     }
 
     .wishes-marquee:hover .wishes-track,
@@ -1071,14 +1074,20 @@
     }
 
     .wish-item {
-      flex: 0 0 230px;
-      width: 230px;
+      flex: 0 0 220px;
+      width: 220px;
+      margin-left: -48px;
       background: var(--bg-surface);
       border: 1px solid var(--border-gold);
       border-radius: 16px;
       padding: 14px 16px;
-      transform: rotate(var(--tilt, -3deg));
-      box-shadow: 0 10px 22px rgba(31, 26, 20, 0.08);
+      transform: rotate(var(--tilt, 0deg));
+      transform-origin: center bottom;
+      box-shadow: 0 12px 24px rgba(31, 26, 20, 0.1);
+    }
+
+    .wish-set .wish-item:first-child {
+      margin-left: 0;
     }
 
     .wish-author {
@@ -1504,7 +1513,7 @@
         <h3 class="section-title">Ізгі тілектер</h3>
         <div class="ornament-divider">❖</div>
         <div class="wishes-toolbar">
-          <button type="button" id="listenAllBtn" class="wish-listen-all" style="display:none;">Все пожелания прочитать</button>
+          <button type="button" id="listenAllBtn" class="wish-listen-all" style="display:none;">Барлық ізгі тілектерді оқу</button>
         </div>
         <div id="wishesNote" class="wishes-note" hidden></div>
         <div id="wishesList" class="wishes-list"></div>
@@ -1884,18 +1893,18 @@
         .map((row, index) => {
           const wish = String(row.wish || "").trim();
           const text = wish || row.attendance;
-          const tilt = index % 2 === 0 ? -3.5 : 3.5;
+          const spread = wishRows.length < 2 ? 0 : -12 + (24 * index) / (wishRows.length - 1);
           return `
-            <article class="wish-item" style="--tilt:${tilt}deg">
+            <article class="wish-item" style="--tilt:${spread}deg">
               <div class="wish-top">
                 <div class="wish-author">${escapeHtml(row.name)}</div>
-                <button type="button" class="wish-listen" data-index="${index}">Прочитать</button>
+                <button type="button" class="wish-listen" data-index="${index}">Оқу</button>
               </div>
               <div class="wish-text">${escapeHtml(text)}</div>
             </article>`;
         })
         .join("");
-      list.innerHTML = `<div class="wishes-marquee"><div class="wishes-track">${cards}${cards}</div></div>`;
+      list.innerHTML = `<div class="wishes-marquee"><div class="wishes-track"><div class="wish-set">${cards}</div><div class="wish-set">${cards}</div></div></div>`;
     }
 
     async function loadRsvps() {
