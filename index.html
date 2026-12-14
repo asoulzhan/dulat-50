@@ -1390,6 +1390,29 @@
           </div>
         </div>
       </section>
+      <script>
+        (function () {
+          var target = Date.UTC(2027, 0, 9, 12, 0, 0);
+          function two(n) {
+            return (n < 10 ? "0" : "") + n;
+          }
+          function tick() {
+            var daysEl = document.getElementById("cdDays");
+            var hoursEl = document.getElementById("cdHours");
+            var minsEl = document.getElementById("cdMins");
+            var secsEl = document.getElementById("cdSecs");
+            if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
+            var diff = target - new Date().getTime();
+            if (diff < 0) diff = 0;
+            daysEl.textContent = two(Math.floor(diff / 86400000));
+            hoursEl.textContent = two(Math.floor(diff / 3600000) % 24);
+            minsEl.textContent = two(Math.floor(diff / 60000) % 60);
+            secsEl.textContent = two(Math.floor(diff / 1000) % 60);
+          }
+          tick();
+          setInterval(tick, 1000);
+        })();
+      </script>
 
       <!-- 4. PROGRAM -->
       <section class="section">
@@ -1736,27 +1759,6 @@
       draw();
     }
 
-    /* ===================== COUNTDOWN (2027-01-09 17:00 UTC+5) ===================== */
-    const targetDate = new Date("2027-01-09T17:00:00+05:00").getTime();
-
-    function updateCountdown() {
-      const now = Date.now();
-      const diff = Math.max(0, targetDate - now);
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
-      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
-      document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
     /* ===================== TOAST, COPY & SHARE ===================== */
     let toastTimer;
     function showToast(message) {
@@ -1803,7 +1805,7 @@
     let speakingButton = null;
 
     function escapeHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+      return String(str == null ? "" : str).replace(/[&<>"']/g, (m) => ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
