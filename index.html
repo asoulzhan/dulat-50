@@ -1043,51 +1043,17 @@
 
     /* ===================== WISHES WALL ===================== */
     .wishes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       text-align: left;
     }
 
-    .wishes-marquee {
-      overflow: hidden;
-      padding: 28px 0 18px;
-    }
-
-    .wishes-track {
-      display: flex;
-      width: max-content;
-      animation: wishFan 26s linear infinite;
-    }
-
-    .wish-set {
-      display: flex;
-      align-items: flex-end;
-      padding-left: 72vw;
-    }
-
-    .wishes-marquee:hover .wishes-track,
-    .wishes-marquee:active .wishes-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes wishFan {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
     .wish-item {
-      flex: 0 0 220px;
-      width: 220px;
-      margin-left: -48px;
       background: var(--bg-surface);
       border: 1px solid var(--border-gold);
       border-radius: 16px;
       padding: 14px 16px;
-      transform: rotate(var(--tilt, 0deg));
-      transform-origin: center bottom;
-      box-shadow: 0 12px 24px rgba(31, 26, 20, 0.1);
-    }
-
-    .wish-set .wish-item:first-child {
-      margin-left: 0;
     }
 
     .wish-author {
@@ -1889,13 +1855,12 @@
       }
 
       setWishesNote("");
-      const cards = wishRows
+      list.innerHTML = wishRows
         .map((row, index) => {
           const wish = String(row.wish || "").trim();
           const text = wish || row.attendance;
-          const spread = wishRows.length < 2 ? 0 : -12 + (24 * index) / (wishRows.length - 1);
           return `
-            <article class="wish-item" style="--tilt:${spread}deg">
+            <article class="wish-item">
               <div class="wish-top">
                 <div class="wish-author">${escapeHtml(row.name)}</div>
                 <button type="button" class="wish-listen" data-index="${index}">Оқу</button>
@@ -1904,7 +1869,6 @@
             </article>`;
         })
         .join("");
-      list.innerHTML = `<div class="wishes-marquee"><div class="wishes-track"><div class="wish-set">${cards}</div><div class="wish-set">${cards}</div></div></div>`;
     }
 
     async function loadRsvps() {
@@ -1937,6 +1901,21 @@
       );
     }
 
+    let musicKeepTimer = null;
+
+    function resumeMusic() {
+      if (!isMusicPlaying || !bgMusic) return;
+      if (!bgMusic.paused) return;
+      const played = bgMusic.play();
+      if (played && played.catch) played.catch(function () {});
+    }
+
+    function stopMusicKeep() {
+      clearInterval(musicKeepTimer);
+      musicKeepTimer = null;
+      resumeMusic();
+    }
+
     function speakText(text, button) {
       if (!window.speechSynthesis) {
         showToast("Бұл құрылғыда дауыстап оқу жоқ");
@@ -1951,11 +1930,19 @@
       utterance.rate = 0.95;
       speakingButton = button || null;
       if (button) button.classList.add("speaking");
-      utterance.onend = () => {
+      function finish() {
         if (button) button.classList.remove("speaking");
         if (speakingButton === button) speakingButton = null;
-      };
+        stopMusicKeep();
+      }
+      utterance.onstart = resumeMusic;
+      utterance.onboundary = resumeMusic;
+      utterance.onend = finish;
+      utterance.onerror = finish;
+      clearInterval(musicKeepTimer);
+      musicKeepTimer = setInterval(resumeMusic, 200);
       window.speechSynthesis.speak(utterance);
+      resumeMusic();
     }
 
     function wishSpeech(row) {
