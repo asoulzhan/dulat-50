@@ -2,7 +2,7 @@
 <html lang="kk">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Дулат — 50 жас мерейтойына шақыру</title>
   <meta name="description" content="Асқар тау әкеміз Дулаттың 50 жас мерейтойына арналған салтанатты шақыру. 9 Қаңтар 2027, Dostyk Palace." />
   <meta property="og:title" content="Дулат — 50 жас мерейтойына шақыру" />
@@ -57,18 +57,18 @@
 
     /* Confetti Canvas */
     #confettiCanvas {
+      display: none;
       position: fixed;
-      inset: 0;
-      width: 0;
-      height: 0;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      touch-action: none;
-      z-index: 2500;
+      z-index: 1;
     }
 
     #confettiCanvas.active {
-      width: 100%;
-      height: 100%;
+      display: block;
     }
 
     /* ===================== ENVELOPE OVERLAY ===================== */
@@ -1216,7 +1216,7 @@
       </div>
     </div>
 
-    <button type="button" class="open-btn" id="openInviteBtn">Шақыруды ашу →</button>
+    <button type="button" class="open-btn" id="openInviteBtn" onclick="openInvitation()">Шақыруды ашу →</button>
     <div class="env-hint">♫ «Әке туралы жыр» — Қазыбек Құрайыш</div>
   </div>
 
@@ -1634,8 +1634,16 @@
       }, 1150);
     }
 
-    document.getElementById("envelopeScene").addEventListener("click", openInvitation);
-    document.getElementById("openInviteBtn").addEventListener("click", openInvitation);
+    function bindOpen(el) {
+      if (!el) return;
+      el.addEventListener("click", openInvitation);
+      el.addEventListener("touchend", function (event) {
+        event.preventDefault();
+        openInvitation();
+      }, { passive: false });
+    }
+    bindOpen(document.getElementById("envelopeScene"));
+    bindOpen(document.getElementById("openInviteBtn"));
 
     function reopenEnvelope() {
       isOpening = false;
