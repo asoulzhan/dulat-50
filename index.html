@@ -442,6 +442,47 @@
       border-color: transparent;
     }
 
+    .guest-note {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      background: #FFFFFF;
+      border: 1px solid rgba(212, 155, 42, 0.35);
+      border-radius: 18px;
+      padding: 12px 12px 12px 14px;
+      margin: 4px 4px 26px;
+      box-shadow: 0 8px 22px rgba(31, 26, 20, 0.06);
+    }
+
+    .guest-note-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    .guest-note-text {
+      margin-top: 3px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    .guest-note-btn {
+      flex: 0 0 auto;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: var(--gold-gradient);
+      color: #FFFDF8;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
     /* ===================== COMMON TYPOGRAPHY & DIVIDERS ===================== */
     .section {
       margin-bottom: 32px;
@@ -1329,6 +1370,13 @@
       }, 1200);
     }
 
+    function goToGuests() {
+      var field = document.getElementById("guestCount");
+      if (!field) return;
+      field.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(function () { field.focus(); }, 500);
+    }
+
     function goToWish() {
       var field = document.getElementById("guestWish");
       var form = document.getElementById("rsvpForm");
@@ -1389,6 +1437,14 @@
       <svg class="corner corner-tr" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 38V6C2 3.8 3.8 2 6 2H38M9 30V13C9 10.8 10.8 9 13 9H30M16 22V16H22"/></svg>
       <svg class="corner corner-bl" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 38V6C2 3.8 3.8 2 6 2H38M9 30V13C9 10.8 10.8 9 13 9H30M16 22V16H22"/></svg>
       <svg class="corner corner-br" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 38V6C2 3.8 3.8 2 6 2H38M9 30V13C9 10.8 10.8 9 13 9H30M16 22V16H22"/></svg>
+
+      <div class="guest-note">
+        <div>
+          <div class="guest-note-title">Келетін адам санын толық жазыңыз</div>
+          <p class="guest-note-text">Ұйымдастырушыларға сіздің қанша адам келетініңізді білу маңызды.</p>
+        </div>
+        <button type="button" class="guest-note-btn" onclick="goToGuests()">Жауап беру</button>
+      </div>
 
       <!-- 1. HERO -->
       <section class="section">
