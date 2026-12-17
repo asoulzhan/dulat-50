@@ -1114,7 +1114,7 @@
     .wishes-track {
       display: flex;
       width: max-content;
-      animation: wishFan linear infinite;
+      animation: wishFan 70s linear infinite;
       will-change: transform;
     }
 
@@ -1122,10 +1122,6 @@
       display: flex;
       align-items: flex-end;
       flex: 0 0 auto;
-    }
-
-    .wishes-marquee:hover .wishes-track {
-      animation-play-state: paused;
     }
 
     @keyframes wishFan {
@@ -2054,10 +2050,13 @@
       const set = document.querySelector("#wishesList .wish-set");
       if (!track || !set || !wishRows.length) return;
       const width = Math.ceil(set.scrollWidth);
-      if (!width) return;
-      track.style.animation = "none";
+      if (!width || track.dataset.shift === String(width)) return;
+      track.dataset.shift = String(width);
       track.style.setProperty("--shift", width + "px");
-      track.style.animation = "wishFan " + Math.max(24, wishRows.length * 6) + "s linear infinite";
+      const seconds = Math.max(24, wishRows.length * 6);
+      track.style.animation = "none";
+      track.offsetWidth;
+      track.style.animation = "wishFan " + seconds + "s linear infinite";
     }
 
     async function loadRsvps() {
