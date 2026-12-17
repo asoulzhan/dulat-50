@@ -1106,21 +1106,44 @@
       text-align: left;
     }
 
-    .wishes-all {
+    .wishes-marquee {
+      overflow: hidden;
+      padding: 34px 2px 48px;
+    }
+
+    .wishes-track {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 6px 2px 8px;
+      width: max-content;
+      animation: wishFan linear infinite;
+      will-change: transform;
+    }
+
+    .wish-set {
+      display: flex;
+      align-items: flex-end;
+      flex: 0 0 auto;
+    }
+
+    .wishes-marquee:hover .wishes-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes wishFan {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(calc(var(--shift) * -1), 0, 0); }
     }
 
     .wish-item {
-      width: 100%;
+      flex: 0 0 220px;
+      width: 220px;
+      margin-right: -32px;
       background: var(--bg-surface);
       border: 1px solid var(--border-gold);
       border-radius: 16px;
       padding: 14px 16px;
       transform: rotate(var(--tilt, 0deg));
-      box-shadow: 0 10px 20px rgba(31, 26, 20, 0.08);
+      transform-origin: center bottom;
+      box-shadow: 0 12px 24px rgba(31, 26, 20, 0.1);
     }
 
 
@@ -2003,9 +2026,9 @@
         .map((row, index) => {
           const wish = String(row.wish || "").trim();
           const text = wish || row.attendance;
-          const tilt = index % 2 === 0 ? -0.6 : 0.6;
+          const spread = wishRows.length < 2 ? 0 : -12 + (24 * index) / (wishRows.length - 1);
           return `
-            <article class="wish-item" style="--tilt:${tilt}deg">
+            <article class="wish-item" style="--tilt:${spread}deg">
               <div class="wish-top">
                 <div class="wish-author">${escapeHtml(row.name)}</div>
                 <button type="button" class="wish-listen" data-index="${index}">Оқу</button>
@@ -2014,7 +2037,19 @@
             </article>`;
         })
         .join("");
-      list.innerHTML = `<div class="wishes-all">${cards}</div>`;
+      list.innerHTML = `<div class="wishes-marquee"><div class="wishes-track"><div class="wish-set">${cards}</div><div class="wish-set" aria-hidden="true">${cards}</div></div></div>`;
+      startWishFan();
+    }
+
+    function startWishFan() {
+      const track = document.querySelector("#wishesList .wishes-track");
+      const set = document.querySelector("#wishesList .wish-set");
+      if (!track || !set || !wishRows.length) return;
+      const width = Math.ceil(set.scrollWidth);
+      if (!width) return;
+      track.style.animation = "none";
+      track.style.setProperty("--shift", width + "px");
+      track.style.animation = "wishFan " + Math.max(24, wishRows.length * 6) + "s linear infinite";
     }
 
     async function loadRsvps() {
@@ -2037,7 +2072,10 @@
       }
 
       renderRsvps(data || []);
+      requestAnimationFrame(startWishFan);
     }
+
+    window.addEventListener("resize", startWishFan);
 
     function pickVoice() {
       const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
