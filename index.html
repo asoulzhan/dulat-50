@@ -1129,6 +1129,20 @@
       to { transform: translate3d(calc(var(--shift) * -1), 0, 0); }
     }
 
+    .wishes-all {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 8px 2px 12px;
+    }
+
+    .wishes-all .wish-item {
+      flex: none;
+      width: 100%;
+      margin-right: 0;
+      transform: none;
+    }
+
     .wish-item {
       flex: 0 0 220px;
       width: 220px;
@@ -1979,6 +1993,7 @@
       : null;
 
     let wishRows = [];
+    let wishesAsList = false;
     let speakingButton = null;
 
     function escapeHtml(str) {
@@ -2041,8 +2056,10 @@
             </article>`;
         })
         .join("");
-      list.innerHTML = `<div class="wishes-marquee"><div class="wishes-track"><div class="wish-set">${cards}</div><div class="wish-set" aria-hidden="true">${cards}</div></div></div>`;
-      startWishFan();
+      list.innerHTML = wishesAsList
+        ? `<div class="wishes-all">${cards}</div>`
+        : `<div class="wishes-marquee"><div class="wishes-track"><div class="wish-set">${cards}</div><div class="wish-set" aria-hidden="true">${cards}</div></div></div>`;
+      if (!wishesAsList) startWishFan();
     }
 
     function startWishFan() {
@@ -2152,6 +2169,10 @@
 
     document.getElementById("listenAllBtn").addEventListener("click", () => {
       if (!wishRows.length) return;
+      wishesAsList = true;
+      renderRsvps(wishRows);
+      const list = document.getElementById("wishesList");
+      if (list) list.scrollIntoView({ behavior: "smooth", block: "start" });
       speakText(wishRows.map(wishSpeech).join(" "), document.getElementById("listenAllBtn"));
     });
 
