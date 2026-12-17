@@ -2010,8 +2010,16 @@
       note.textContent = message;
     }
 
+    function mixWishes(rows) {
+      return rows.slice().sort(function (a, b) {
+        const left = ((Number(a.id) || 0) * 1103515245 + 12345) >>> 0;
+        const right = ((Number(b.id) || 0) * 1103515245 + 12345) >>> 0;
+        return left - right;
+      });
+    }
+
     function renderRsvps(rows) {
-      wishRows = rows || [];
+      wishRows = mixWishes(rows || []);
       const list = document.getElementById("wishesList");
       document.getElementById("listenAllBtn").style.display = wishRows.length ? "inline-flex" : "none";
 
